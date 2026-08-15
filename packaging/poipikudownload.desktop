@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Poipiku Downloader
+GenericName=Media Downloader
+Comment=Download images from Poipiku artists, unlocking password-gated posts
+Exec=poipikudownload
+Icon=poipikudownload
+Terminal=false
+Categories=Network;FileTransfer;Graphics;
+Keywords=poipiku;download;images;art;gallery;

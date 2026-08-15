@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+
+# Downloads and run artefacts
+Downloads/
+downloads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+locked_*.json
+
+# Anything session- or password-related must never be committed
+cookies.txt
+cookies.enc
+secret.key
+passwords.json
+config.ini
+
+# Packaging
+build/
+dist/
+*.spec
+*.AppImage
+*.AppImage.zsync
+*.AppDir/
+
+# …but the packaged icon is source, not a downloaded image. It has to override
+# the blanket *.png above, which otherwise silently drops it from the commit.
+!packaging/*.png

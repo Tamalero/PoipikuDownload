@@ -1,0 +1,16 @@
+#!/bin/bash
+# AppImage entry point.
+#
+# POSIX/bash on purpose: this runs on whatever machine the AppImage lands on,
+# which is emphatically not guaranteed to have fish. (The *build* script beside
+# it is fish, because that one only ever runs on the author's box.)
+set -e
+HERE="$(dirname "$(readlink -f "${0}")")"
+
+# Qt finds its plugins relative to the binary, but be explicit — a stray
+# QT_PLUGIN_PATH in the user's environment otherwise points Qt at their system
+# Qt, which is a different build and crashes on load.
+export QT_PLUGIN_PATH="${HERE}/usr/bin/PyQt6/Qt6/plugins"
+export QML2_IMPORT_PATH="${HERE}/usr/bin/PyQt6/Qt6/qml"
+
+exec "${HERE}/usr/bin/poipikudownload" "$@"
