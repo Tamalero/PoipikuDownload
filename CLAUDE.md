@@ -15,16 +15,27 @@ See `../../CLAUDE.md` and the workspace root `CLAUDE.md` for the isolation rules
 - **Git author:** `Cesar Rodriguez <tamalero@gmail.com>`, pinned in this repo's
   local config. This is a `Personal/` project, so it takes the personal address —
   see the git-author hard rule in the workspace root `CLAUDE.md`.
-- **Remote:** none yet. Local-only, single commit.
+- **Remote:** `origin` → **https://github.com/Tamalero/PoipikuDownload** (public,
+  since 2026-08-15). `main` tracks `origin/main`. Cesar chose the real address
+  over the GitHub noreply alias for this repo — that choice is already made, do
+  not "fix" it back.
+- **Released:** `v1.0.0`, with the AppImage + `.zsync` attached. See Packaging.
 
 ---
 
 ## Publishing hygiene — keep this repo generic
 
-This is intended to go public, so **no real Poipiku account, post, or password
-may appear anywhere in the tree or in commit history.** Use placeholders in all
-docs, help text, comments and UI strings: `<user-id>`, `<tag>`, `<pw>`,
-`@handle`, `artistname`, and `1234` / `1234567` for illustrative ids.
+**This repo is public.** No real Poipiku account, post, or password may appear
+anywhere in the tree or in commit history. Use placeholders in all docs, help
+text, comments and UI strings: `<user-id>`, `<tag>`, `<pw>`, `@handle`,
+`artistname`, and `1234` / `1234567` for illustrative ids.
+
+> ⚠️ The margin for error is gone. Until 2026-08-15 a slip was recoverable with
+> a history rewrite because nothing had ever been pushed. Now anything committed
+> and pushed is **public immediately and permanently** — forks, clones and the
+> GitHub API keep unreachable blobs alive, so a rewrite no longer undoes it.
+> Scrub *before* `git push`, never after. Run live artists against the working
+> tree only, and keep their ids out of anything you commit.
 
 `README.md` in particular is **general instructions only** — no worked example
 tied to a real artist.
@@ -374,6 +385,31 @@ cryptography, so the image needs nothing on the host.
 - `.gitignore` needs `!packaging/*.png` — the blanket `*.png` for downloaded art
   otherwise swallows the app icon and it silently never gets committed.
 
+### Cutting a release (manual — there is no CI)
+
+`VERSION` in `poipiku.py` is the single source of truth; the build script reads
+it. Bump it, commit, then:
+
+```bash
+./build-appimage.fish
+gh release create vX.Y.Z \
+    PoipikuDownload-x86_64.AppImage PoipikuDownload-x86_64.AppImage.zsync \
+    --title "Poipiku Downloader X.Y.Z" --notes-file <notes> --latest
+```
+
+**Both assets, every time, under exactly those names.** Autoupdate resolves
+`releases/latest/download/PoipikuDownload-x86_64.AppImage.zsync`, so a renamed
+or missing `.zsync` silently 404s every existing install's update check — the
+app itself keeps working, so nothing reports the breakage. Confirm afterwards:
+
+```bash
+curl -sIL -o /dev/null -w '%{http_code}\n' \
+  https://github.com/Tamalero/PoipikuDownload/releases/latest/download/PoipikuDownload-x86_64.AppImage.zsync
+```
+
+`--latest` matters too: the update string points at `latest`, so marking a
+release as prerelease hides it from every updater.
+
 ## History
 
 **2026-08-15 — published. History rewritten, v1.0.0 released.** The repo went
@@ -565,8 +601,11 @@ left as Cesar's call.
 committer as well as author — forges display both) and pinned via repo-local
 `git config`. The previous work address is gone from the tree and the history.
 
-Note the repo is now a **single commit**; the per-change detail above lives only
-in this file, which is why it is written out rather than left to `git log`.
+Note the repo was flattened to a **single commit** here, and again on
+2026-08-15; the per-change detail above therefore lives only in this file, which
+is why it is written out rather than left to `git log`. **Now that the repo is
+public, ordinary commits accumulate normally** — no further flattening is
+planned, or possible without a force-push to a published branch.
 
 `--limit` / **Max posts** was added during testing and kept — it is genuinely
 useful for sampling a large artist without a full run.
