@@ -28,3 +28,22 @@ dist/
 # …but the packaged icon is source, not a downloaded image. It has to override
 # the blanket *.png above, which otherwise silently drops it from the commit.
 !packaging/*.png
+
+# LLM / AI-assistant context files: kept local, never published
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.windsurfrules
+.clinerules
+.kilocode/
+.roo/
+.aider*
+.continue/
+.codex/
+.gemini/
+.github/copilot-instructions.md
+.github/instructions/
